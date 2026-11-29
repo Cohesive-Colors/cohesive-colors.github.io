@@ -35,43 +35,28 @@ blocks as they are. Images are in `store-assets/`.
 Generate cohesive colour palettes of 3 to 10 swatches, pull the palette out of any web page, and copy it as CSS, Tailwind or JSON.
 ```
 
-**Description** (store minimum 1,500 characters; this one is ~2,360):
+**Description** (store minimum 1,500 characters; this one is ~2,000). Written as prose on purpose: the first version was rejected for keyword spam ("Yellow Argon") because it listed export formats, harmonies and colour spaces. Keep lists of formats and technologies out of this field:
 
 ```
-Cohesive Colors makes colour palettes that already belong together — and lets you choose exactly how many colours you need, from 3 to 10.
+Cohesive Colors makes colour palettes that already belong together, and lets you decide how many colours you need, anywhere from 3 to 10.
 
-Most palette generators hand you five random colours that fight each other. Cohesive Colors works differently. Every swatch is blended with one shared key colour in OKLab, the way a single light source ties a photograph together. A contrast guard keeps neighbouring swatches apart, and the set is laid out as a clean lightness ramp from light to dark. The result reads as one object, not a row of unrelated tiles.
+Most palette generators give you five random colours that never quite match. Cohesive Colors works differently: every swatch is blended with one shared key colour, the way a single light source ties a photograph together. A contrast guard keeps neighbouring colours apart, and the palette is arranged from light to dark, so the result reads as one deliberate set rather than a row of unrelated tiles.
 
-GENERATE
-• Pick the exact size your design system needs: 3, 4, 5, 6, 7, 8, 9 or 10 swatches
-• Choose a harmony: analogous, complementary, split-complementary, triadic, tetradic or monochrome — or let it surprise you
-• 12 key colours (Golden Hour, Terracotta, Sea Glass, Deep Ocean, Violet Dusk, Moss and more) plus a cohesion-strength slider
-• Lock the swatches you like and press Space to regenerate the rest
+What you can do
 
-FROM PAGE
-• Pull the palette any website actually uses: backgrounds, text, borders and icons
-• Reduce it to 3–10 representative colours with one click
-• Optionally make it cohesive with your key colour, so a messy site palette becomes a usable brand palette
-• The page is read only when you open this tab, and only the current tab
+Generate a palette. Choose the number of swatches your project needs, pick a colour harmony or let the extension surprise you, then choose a key colour and how strongly it should pull the palette together. Lock the colours you want to keep and press Space to replace the rest.
 
-EXPLORE & SAVE
-• 480 hand-picked palettes, searchable by name, mood or #hex code
-• Filter by palette size to find exactly 4, 7 or 10 colours
-• Send any palette to the generator to tweak it
-• Save favourites in the extension; they stay on your device
+Take the palette from a website. Open the "From page" tab on any site and the extension collects the colours that page actually uses, then reduces them to the number of swatches you ask for. One switch makes the result cohesive with your key colour, which turns a busy page into a usable palette.
 
-COPY & EXPORT
-• Click any swatch to copy it as HEX, RGB, HSL or OKLCH
-• Copy a whole palette as CSS variables, a Tailwind v4 theme, SCSS, JSON, Swift, Android XML or SVG
-• Open any palette on cohesive-colors.github.io for the contrast matrix, image export and sharing links
+Browse curated palettes. Hundreds of hand-picked palettes are built in, and you can search them by name, mood or colour code and filter them by size. Any palette can be sent to the generator to adjust it.
 
-WHO IT IS FOR
-UI and web designers building design systems, front-end developers who want ready-to-paste Tailwind or CSS tokens, brand designers exploring colour directions, and anyone who needs a palette that looks deliberate in seconds.
+Save and reuse. Keep favourites in the extension, click any swatch to copy its colour code, and copy a whole palette as ready-to-paste code for your stylesheet or design system. Each palette also opens on cohesive-colors.github.io, where you can check text contrast and download an image.
 
-PRIVATE BY DESIGN
-No account, no ads, no analytics, no tracking. Nothing is sent to a server. Your saved palettes and settings live in your browser's extension storage and are removed when you uninstall.
+Private by design
 
-Keyboard shortcut: Alt+Shift+C opens the popup (change it at chrome://extensions/shortcuts).
+There is no account, no advertising and no tracking, and nothing is sent to a server. The page you are on is read only when you open the "From page" tab, and only that tab. Saved palettes and settings stay in your browser and are removed when you uninstall the extension.
+
+Shortcut: Alt+Shift+C opens the popup. You can change it at chrome://extensions/shortcuts.
 ```
 
 **Category**: `Tools` (alternative: `Art & Design` if offered for your region)

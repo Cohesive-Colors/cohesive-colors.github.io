@@ -68,7 +68,7 @@ const pluginsSchema = {
       </p>
       <p class="mt-2 text-[13px] leading-relaxed text-ink-500">
         {available > 0 ? (
-          `${available} of ${PLUGINS.length} are available now; the rest are on the way.`
+          `${available} of ${PLUGINS.length} ${available === 1 ? 'is' : 'are'} available now; the rest are on the way.`
         ) : (
           <>
             The browser extensions, the Obsidian plugin and the Android app are built and on their way to the stores. Until they land,

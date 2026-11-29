@@ -24,7 +24,7 @@ export const GET: APIRoute = ({ site }) => {
     'User-agent: PerplexityBot',
     'Allow: /',
     '',
-    `Sitemap: ${origin}/sitemap-index.xml`,
+    `Sitemap: ${origin}/sitemap.xml`,
     '',
   ].join('\n');
 

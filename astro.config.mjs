@@ -3,6 +3,23 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { copyFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+/**
+ * @astrojs/sitemap writes sitemap-index.xml, but crawlers, Search Console and
+ * most SEO tools try /sitemap.xml first. Publish the same index under both
+ * names. Listed after sitemap() so its file exists when this hook runs.
+ * @type {import('astro').AstroIntegration}
+ */
+const sitemapAlias = {
+  name: 'sitemap-xml-alias',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      await copyFile(fileURLToPath(new URL('sitemap-index.xml', dir)), fileURLToPath(new URL('sitemap.xml', dir)));
+    },
+  },
+};
 
 // https://astro.build/config
 // og:image, canonical and the sitemap all need absolute URLs, so `site` must be
@@ -27,6 +44,7 @@ export default defineConfig({
         return item;
       },
     }),
+    sitemapAlias,
   ],
   vite: {
     plugins: [tailwindcss()],

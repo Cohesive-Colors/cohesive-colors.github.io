@@ -68,7 +68,8 @@ export const PLUGINS: Plugin[] = [
     store: 'Firefox Add-ons',
     group: 'browser',
     icon: 'browser',
-    status: 'soon',
+    status: 'available',
+    url: 'https://addons.mozilla.org/firefox/addon/cohesive-colors/',
     summary:
       'The same popup for Firefox: generator, palette extraction from the current page, 480 curated palettes and one-click export.',
     os: 'Firefox',

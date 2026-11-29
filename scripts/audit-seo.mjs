@@ -89,6 +89,7 @@ console.log(`\n${pages.length} pages built, ${indexable.length} indexable, ${pal
 console.log('FILES');
 check('robots.txt', existsSync(join(dist, 'robots.txt')) ? 0 : 1);
 check('sitemap-index.xml', existsSync(join(dist, 'sitemap-index.xml')) ? 0 : 1);
+check('sitemap.xml (alias crawlers try first)', existsSync(join(dist, 'sitemap.xml')) ? 0 : 1);
 check('llms.txt', existsSync(join(dist, 'llms.txt')) ? 0 : 1);
 check('404.html', existsSync(join(dist, '404.html')) ? 0 : 1);
 
