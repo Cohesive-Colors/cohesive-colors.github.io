@@ -7,7 +7,7 @@ once the first build is uploaded — change it now if you want a different one.
 
 1. **Deploy the site** with the new `/privacy` page (`src/pages/privacy.astro`).
    Play requires a public privacy policy URL:
-   `https://cohesive-colors.github.io/privacy/`
+   `https://cohesive-colors.com/privacy/`
 2. **Google Play developer account** (one-time $25) at
    https://play.google.com/console. Personal accounts created after
    November 2023 must run a **closed test with at least 12 testers for 14
@@ -120,7 +120,7 @@ Android UI closely; replace them with captures from a real device
 
 ## 4. App content (Policy → App content)
 
-- **Privacy policy:** `https://cohesive-colors.github.io/privacy/`
+- **Privacy policy:** `https://cohesive-colors.com/privacy/`
 - **Ads:** No ads.
 - **App access:** All functionality available without special access.
 - **Content rating:** questionnaire → category "Utility, Productivity,

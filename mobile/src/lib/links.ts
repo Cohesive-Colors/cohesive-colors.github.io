@@ -1,7 +1,7 @@
 import { encodeColors } from '@/lib/palette-url';
 import type { Palette } from '@/lib/color/types';
 
-export const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL ?? 'https://cohesive-colors.github.io').replace(/\/$/, '');
+export const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL ?? 'https://cohesive-colors.com').replace(/\/$/, '');
 
 /**
  * Same links the website produces (see `paletteHref` in src/lib/palette-url.ts):
