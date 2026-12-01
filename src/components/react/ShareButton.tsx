@@ -18,7 +18,7 @@ export default function ShareButton({
   return (
     <button
       type="button"
-      aria-label="Copy a link to this palette"
+      aria-label={label ? undefined : 'Copy a link to this palette'}
       onClick={async (e) => {
         e.stopPropagation();
         const url = new URL(paletteHref(palette), window.location.origin).href;
@@ -34,7 +34,7 @@ export default function ShareButton({
           : 'grid size-9 place-items-center rounded-full border border-line text-ink-700 transition hover:border-ink-300 hover:text-ink-900'
       }
     >
-      <Link2 className="size-4" />
+      <Link2 aria-hidden="true" className="size-4" />
       {label && 'Copy link'}
     </button>
   );

@@ -5,7 +5,8 @@
 
   --color-ink-900: oklch(0.19 0.012 265);
   --color-ink-700: oklch(0.38 0.012 265);
-  --color-ink-500: oklch(0.56 0.012 265);
+  /* 0.52 keeps 4.5:1 (WCAG AA) on canvas and on surface; 0.56 measured 4.47. */
+  --color-ink-500: oklch(0.52 0.012 265);
   --color-ink-300: oklch(0.78 0.008 265);
   --color-line: oklch(0.92 0.004 265);
   --color-canvas: oklch(0.985 0.002 265);

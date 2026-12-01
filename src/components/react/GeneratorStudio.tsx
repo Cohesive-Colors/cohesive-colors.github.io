@@ -119,7 +119,7 @@ export default function GeneratorStudio() {
                         locked ? 'bg-black/15 opacity-100' : 'opacity-0 group-hover:opacity-100 hover:bg-black/10'
                       }`}
                     >
-                      {locked ? <Lock className="size-4" /> : <Unlock className="size-4" />}
+                      {locked ? <Lock aria-hidden="true" className="size-4" /> : <Unlock aria-hidden="true" className="size-4" />}
                     </button>
 
                     <button
@@ -131,7 +131,7 @@ export default function GeneratorStudio() {
                           tone: ok ? 'default' : 'error',
                         });
                       }}
-                      className="font-mono text-[11px] tracking-wide opacity-80 transition hover:opacity-100"
+                      className="font-mono text-[11px] tracking-wide transition"
                       aria-label={`Copy ${hex}`}
                     >
                       {hex.slice(1).toUpperCase()}
@@ -162,7 +162,7 @@ export default function GeneratorStudio() {
               onClick={regenerate}
               className="inline-flex items-center gap-2 rounded-full bg-ink-900 px-4 py-2 text-[13px] font-medium text-white transition hover:opacity-90"
             >
-              <Space className="size-4" />
+              <Space aria-hidden="true" className="size-4" />
               Generate, press space
             </button>
 
@@ -174,7 +174,7 @@ export default function GeneratorStudio() {
                 aria-label="Remove a colour"
                 className="grid size-9 place-items-center rounded-l-full text-ink-700 transition hover:text-ink-900 disabled:opacity-30"
               >
-                <Minus className="size-4" />
+                <Minus aria-hidden="true" className="size-4" />
               </button>
               <span className="w-[74px] text-center text-[12.5px] font-medium tabular-nums text-ink-900">
                 {size} colors
@@ -186,7 +186,7 @@ export default function GeneratorStudio() {
                 aria-label="Add a colour"
                 className="grid size-9 place-items-center rounded-r-full text-ink-700 transition hover:text-ink-900 disabled:opacity-30"
               >
-                <Plus className="size-4" />
+                <Plus aria-hidden="true" className="size-4" />
               </button>
             </div>
 
@@ -210,7 +210,7 @@ export default function GeneratorStudio() {
               }}
               className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-2 text-[13px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900"
             >
-              <Copy className="size-3.5" />
+              <Copy aria-hidden="true" className="size-3.5" />
               Copy all
             </button>
 
@@ -222,7 +222,7 @@ export default function GeneratorStudio() {
               }}
               className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-2 text-[13px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900"
             >
-              <Bookmark className="size-3.5" />
+              <Bookmark aria-hidden="true" className="size-3.5" />
               Save
             </button>
 
@@ -243,7 +243,7 @@ export default function GeneratorStudio() {
                 }}
                 className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-2 text-[13px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900 disabled:opacity-50"
               >
-                <UploadCloud className="size-3.5" />
+                <UploadCloud aria-hidden="true" className="size-3.5" />
                 {publishing ? 'Publishing...' : 'Publish'}
               </button>
             )}
@@ -253,7 +253,7 @@ export default function GeneratorStudio() {
               onClick={() => setOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-2 text-[13px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900"
             >
-              <Expand className="size-3.5" />
+              <Expand aria-hidden="true" className="size-3.5" />
               Export & contrast
             </button>
 

@@ -43,7 +43,9 @@ export default function ContrastMatrix({ colors }: Props) {
           </caption>
           <thead>
             <tr>
-              <th className="w-14" />
+              <th className="w-14">
+                <span className="sr-only">Swatch</span>
+              </th>
               {colors.map((c, i) => (
                 <th key={`h-${i}`} scope="col" className="p-0">
                   <span className="mx-auto block h-4 w-full rounded" style={{ background: c }} />
@@ -63,17 +65,32 @@ export default function ContrastMatrix({ colors }: Props) {
                   const v = rows[i]![j]!;
                   return (
                     <td key={`c-${i}-${j}`} className="p-0">
-                      <div
-                        title={`${bg} on ${fg}, ${v.ratio.toFixed(2)}:1 (${v.label})`}
-                        className="grid h-7 place-items-center rounded font-mono tabular-nums"
-                        style={{
-                          background: i === j ? bg : fg,
-                          color: i === j ? readableInk(bg) : bg,
-                          opacity: i === j ? 1 : undefined,
-                        }}
-                      >
-                        {i === j ? ', ' : v.ratio.toFixed(1)}
-                      </div>
+                      {i === j ? (
+                        <div
+                          className="grid h-7 place-items-center rounded font-mono"
+                          style={{ background: bg, color: readableInk(bg) }}
+                        >
+                          <span aria-hidden="true">–</span>
+                          <span className="sr-only">Same colour</span>
+                        </div>
+                      ) : (
+                        // A live sample of the pair: the ratio is drawn in one swatch on the
+                        // other, so low contrast is visible. It is exposed as an image with
+                        // the ratio in words, because the sample text is meant to look
+                        // illegible when the pair fails.
+                        <svg
+                          role="img"
+                          aria-label={`${bg} on ${fg}: ${v.ratio.toFixed(2)} to 1, ${v.label}`}
+                          viewBox="0 0 48 28"
+                          className="block h-7 w-full rounded font-mono"
+                          style={{ background: fg }}
+                        >
+                          <title>{`${bg} on ${fg}, ${v.ratio.toFixed(2)}:1 (${v.label})`}</title>
+                          <text x="24" y="18" textAnchor="middle" fontSize="11" fill={bg} className="tabular-nums">
+                            {v.ratio.toFixed(1)}
+                          </text>
+                        </svg>
+                      )}
                     </td>
                   );
                 })}
@@ -114,17 +131,23 @@ export default function ContrastMatrix({ colors }: Props) {
 
         <div className="rounded-xl border border-line p-3">
           <p className="text-[11px] font-medium uppercase tracking-wide text-ink-500">Best pairing</p>
-          <div
-            className="mt-2 grid h-[104px] place-items-center rounded-lg px-3 text-center"
-            style={{ background: best.bg, color: best.fg }}
+          {/* The sample is a picture of the pair (it may be hard to read on
+              purpose); the verdict below it is ordinary readable text. */}
+          <svg
+            role="img"
+            aria-label={`Sample text in ${best.fg} on ${best.bg}`}
+            viewBox="0 0 300 104"
+            className="mt-2 block h-[104px] w-full rounded-lg"
+            style={{ background: best.bg }}
           >
-            <div>
-              <p className="text-[15px] font-semibold">The quick brown fox</p>
-              <p className="text-[11px] opacity-80">
-                {best.ratio.toFixed(2)}:1, passes {wcag(best.bg, best.fg).label}
-              </p>
-            </div>
-          </div>
+            <text x="150" y="57" textAnchor="middle" fontSize="15" fontWeight="600" fill={best.fg}>
+              The quick brown fox
+            </text>
+          </svg>
+          <p className="mt-2 text-[12px] font-medium text-ink-700">
+            {best.ratio.toFixed(2)}:1,{' '}
+            {wcag(best.bg, best.fg).label === 'Fail' ? 'below WCAG AA' : `passes ${wcag(best.bg, best.fg).label}`}
+          </p>
           <p className="mt-2 text-[11px] leading-relaxed text-ink-500">
             WCAG 2.1 asks for 4.5:1 on body text and 3:1 on large text (18.66px bold or 24px regular).
           </p>

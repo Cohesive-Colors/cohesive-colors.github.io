@@ -23,7 +23,7 @@ const root = resolve(here, '..');
 
 const arg = option;
 
-const site = (process.env.PUBLIC_SITE_URL || 'https://cohesive-colors.github.io').replace(/\/$/, '');
+const site = (process.env.PUBLIC_SITE_URL || 'https://cohesive-colors.com').replace(/\/$/, '');
 if (!site || site.includes('localhost')) {
   console.error(
     'PUBLIC_SITE_URL must be the deployed origin, Pinterest fetches image_url itself,\n' +

@@ -185,7 +185,7 @@ export default function PaletteFeed({ mode = 'all', initial = [] }: Props) {
       {generated.length > 0 && (
         <section className="mt-12" aria-label="Palettes you just generated">
           <div className="flex items-center gap-2 border-t border-line pt-6">
-            <Sparkles className="size-4 text-ink-500" />
+            <Sparkles aria-hidden="true" className="size-4 text-ink-500" />
             <h2 className="text-[13px] font-semibold text-ink-900">Just generated</h2>
             <span className="text-[11.5px] text-ink-500">
               {generated.length} palette{generated.length === 1 ? '' : 's'}, open one to publish it
@@ -195,7 +195,7 @@ export default function PaletteFeed({ mode = 'all', initial = [] }: Props) {
               onClick={() => setExtra([])}
               className="ml-auto inline-flex items-center gap-1 text-[11.5px] text-ink-500 transition hover:text-ink-900"
             >
-              <X className="size-3" />
+              <X aria-hidden="true" className="size-3" />
               Clear
             </button>
           </div>
@@ -224,7 +224,7 @@ export default function PaletteFeed({ mode = 'all', initial = [] }: Props) {
               onClick={() => generateMore()}
               className="inline-flex items-center gap-1.5 rounded-full bg-ink-900 px-5 py-2 text-[13px] font-medium text-white transition hover:opacity-90"
             >
-              <Plus className="size-4" />
+              <Plus aria-hidden="true" className="size-4" />
               Generate {BATCH} cohesive palettes
             </button>
             <button
@@ -239,7 +239,7 @@ export default function PaletteFeed({ mode = 'all', initial = [] }: Props) {
               aria-label="Shuffle the feed"
               className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-[13px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900"
             >
-              <Shuffle className="size-4" />
+              <Shuffle aria-hidden="true" className="size-4" />
               Shuffle
             </button>
           </>
@@ -256,7 +256,7 @@ function EmptyState({ mode, onGenerate }: { mode: 'all' | 'saved'; onGenerate: (
   const clearFilters = useAppStore((s) => s.clearFilters);
   return (
     <div className="mt-16 flex flex-col items-center gap-3 text-center">
-      <SearchX className="size-8 text-ink-300" strokeWidth={1.5} />
+      <SearchX aria-hidden="true" className="size-8 text-ink-300" strokeWidth={1.5} />
       <p className="text-[15px] font-medium text-ink-900">
         {mode === 'saved' ? 'Nothing saved yet' : 'No palettes match those filters'}
       </p>

@@ -19,7 +19,7 @@ const groups = [
   <div class="mt-4 space-y-3">
     {groups.map((group) => (
       <div class="flex flex-wrap items-baseline gap-2">
-        <span class="w-12 shrink-0 text-[11px] uppercase tracking-wide text-ink-300">{group.label}</span>
+        <span class="w-12 shrink-0 text-[11px] uppercase tracking-wide text-ink-500">{group.label}</span>
         {group.links
           .filter((link) => link.href !== exclude)
           .map((link) => (

@@ -65,7 +65,7 @@ export default function CohesionControl({ compact = false }: Props) {
         />
         {compact ? 'Cohesion' : 'Cohesion overlay'}
         {active && <span className="tabular-nums opacity-80">{Math.round(overlay.alpha * 100)}%</span>}
-        <ChevronDown className={`size-3.5 transition ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown aria-hidden="true" className={`size-3.5 transition ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
@@ -76,7 +76,7 @@ export default function CohesionControl({ compact = false }: Props) {
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-[13px] font-semibold text-ink-900">
-              <Droplets className="size-4 text-ink-500" />
+              <Droplets aria-hidden="true" className="size-4 text-ink-500" />
               Apply across the feed
             </div>
             <button
@@ -127,7 +127,7 @@ export default function CohesionControl({ compact = false }: Props) {
                   aria-label={`Use ${t.name} as the key colour`}
                 >
                   {overlay.tint.toLowerCase() === t.hex.toLowerCase() && (
-                    <Check className="size-3.5 text-white mix-blend-difference" strokeWidth={3} />
+                    <Check aria-hidden="true" className="size-3.5 text-white mix-blend-difference" strokeWidth={3} />
                   )}
                 </button>
               ))}
@@ -189,7 +189,7 @@ export default function CohesionControl({ compact = false }: Props) {
             onClick={resetOverlay}
             className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg border border-line py-2 text-[12px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900"
           >
-            <RotateCcw className="size-3.5" />
+            <RotateCcw aria-hidden="true" className="size-3.5" />
             Reset to each palette's own key
           </button>
         </div>

@@ -41,14 +41,14 @@ export default function FeedControls({ resultCount }: { resultCount: number }) {
 
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
         <div className="relative min-w-[220px] flex-1 sm:max-w-[320px]">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-300" />
+          <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-300" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search names, moods or #hex"
             aria-label="Search palettes"
-            className="h-9 w-full rounded-full border border-line bg-surface pl-9 pr-3 text-[13px] text-ink-900 outline-none transition placeholder:text-ink-300 focus:border-ink-300"
+            className="h-9 w-full rounded-full border border-line bg-surface pl-9 pr-3 text-[13px] text-ink-900 outline-none transition placeholder:text-ink-500 focus:border-ink-300"
           />
         </div>
 
@@ -102,7 +102,7 @@ export default function FeedControls({ resultCount }: { resultCount: number }) {
 
       <div className="mt-3 flex items-center justify-center gap-3 text-[11.5px] text-ink-500">
         <span className="inline-flex items-center gap-1.5">
-          <SlidersHorizontal className="size-3.5" />
+          <SlidersHorizontal aria-hidden="true" className="size-3.5" />
           {resultCount} palette{resultCount === 1 ? '' : 's'}
         </span>
         {filtersActive && (
@@ -111,7 +111,7 @@ export default function FeedControls({ resultCount }: { resultCount: number }) {
             onClick={clearFilters}
             className="inline-flex items-center gap-1 text-ink-700 underline-offset-2 hover:underline"
           >
-            <X className="size-3" />
+            <X aria-hidden="true" className="size-3" />
             Clear filters
           </button>
         )}

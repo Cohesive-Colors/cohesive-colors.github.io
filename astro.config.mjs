@@ -27,7 +27,7 @@ const sitemapAlias = {
 // than left to an env var: a missing variable in CI would otherwise ship a whole
 // site of links pointing at localhost. PUBLIC_SITE_URL still overrides it for
 // preview deploys and for a future custom domain.
-const site = process.env.PUBLIC_SITE_URL || 'https://cohesive-colors.github.io';
+const site = process.env.PUBLIC_SITE_URL || 'https://cohesive-colors.com';
 
 export default defineConfig({
   site,

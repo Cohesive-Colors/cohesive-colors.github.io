@@ -57,7 +57,8 @@ export const PLUGINS: Plugin[] = [
     store: 'Chrome Web Store',
     group: 'browser',
     icon: 'browser',
-    status: 'soon',
+    status: 'available',
+    url: 'https://chromewebstore.google.com/detail/cohesive-colors-%E2%80%94-palette/ddojdegmcbbenlceeadkcepfjlddljpp',
     summary:
       'Generate palettes of 3 to 10 colours from the toolbar, extract the colours any website uses, and copy them as CSS, Tailwind or JSON.',
     os: 'Chrome',

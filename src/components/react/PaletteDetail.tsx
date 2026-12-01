@@ -91,7 +91,7 @@ export default function PaletteDetail({ palette: prerendered, siblings = [] }: P
           href="/"
           className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-ink-900 px-4 py-2 text-[13px] font-medium text-white"
         >
-          <ArrowLeft className="size-4" />
+          <ArrowLeft aria-hidden="true" className="size-4" />
           Back to the feed
         </a>
       </div>
@@ -118,9 +118,9 @@ export default function PaletteDetail({ palette: prerendered, siblings = [] }: P
     <>
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[12px] text-ink-500">
         <a href="/" className="transition hover:text-ink-900">Home</a>
-        <span className="text-ink-300">/</span>
+        <span className="text-ink-500">/</span>
         <a href="/palettes" className="transition hover:text-ink-900">Palettes</a>
-        <span className="text-ink-300">/</span>
+        <span className="text-ink-500">/</span>
         <span className="text-ink-900">{palette.name}</span>
       </nav>
 
@@ -152,7 +152,7 @@ export default function PaletteDetail({ palette: prerendered, siblings = [] }: P
             aria-pressed={liked}
             className={`inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3 text-[12px] font-medium transition hover:border-ink-300 ${liked ? 'text-accent' : 'text-ink-700'}`}
           >
-            <Heart className="size-4" fill={liked ? 'currentColor' : 'none'} />
+            <Heart aria-hidden="true" className="size-4" fill={liked ? 'currentColor' : 'none'} />
             {likes.count(palette)}
           </button>
           <button
@@ -162,7 +162,7 @@ export default function PaletteDetail({ palette: prerendered, siblings = [] }: P
             aria-label="Save this palette"
             className={`grid size-9 place-items-center rounded-full border border-line transition hover:border-ink-300 ${saved ? 'text-accent' : 'text-ink-700'}`}
           >
-            <Bookmark className="size-4" fill={saved ? 'currentColor' : 'none'} />
+            <Bookmark aria-hidden="true" className="size-4" fill={saved ? 'currentColor' : 'none'} />
           </button>
           <ShareButton palette={palette} label />
           {likes.shared && !published && (
@@ -175,7 +175,7 @@ export default function PaletteDetail({ palette: prerendered, siblings = [] }: P
               }}
               className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3 text-[12px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900"
             >
-              <UploadCloud className="size-4" />
+              <UploadCloud aria-hidden="true" className="size-4" />
               Publish
             </button>
           )}
@@ -183,7 +183,7 @@ export default function PaletteDetail({ palette: prerendered, siblings = [] }: P
             href={`/generator?seed=${palette.seed}&size=${palette.colors.length}`}
             className="inline-flex h-9 items-center gap-1.5 rounded-full bg-ink-900 px-3.5 text-[12px] font-medium text-white transition hover:opacity-90"
           >
-            <Sparkles className="size-4" />
+            <Sparkles aria-hidden="true" className="size-4" />
             Open in generator
           </a>
         </div>
@@ -261,13 +261,13 @@ export default function PaletteDetail({ palette: prerendered, siblings = [] }: P
                 }}
                 className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-4 text-[12.5px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900"
               >
-                <Download className="size-3.5" />
+                <Download aria-hidden="true" className="size-3.5" />
                 Download 1000×1500
               </button>
             </div>
 
             {!prebuilt && (
-              <p className="mt-3 max-w-md text-[11.5px] leading-relaxed text-ink-300">
+              <p className="mt-3 max-w-md text-[11.5px] leading-relaxed text-ink-500">
                 This palette has no hosted image yet, Pinterest needs a public URL, so publish it
                 first, or download the card and upload it yourself.
               </p>

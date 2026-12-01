@@ -36,7 +36,7 @@ function PaletteCardBase({ palette, onOpen }: Props) {
           aria-label={`Open ${palette.name} in the editor`}
           className="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-white/85 text-ink-700 opacity-0 shadow-sm backdrop-blur transition hover:bg-white hover:text-ink-900 focus-visible:opacity-100 group-hover:opacity-100"
         >
-          <Expand className="size-[15px]" strokeWidth={2} />
+          <Expand aria-hidden="true" className="size-[15px]" strokeWidth={2} />
         </button>
 
         <div className="absolute right-20 top-2 opacity-0 transition group-hover:opacity-100 [&>button]:size-8 [&>button]:border-0 [&>button]:bg-white/85 [&>button]:shadow-sm [&>button]:backdrop-blur">
@@ -52,7 +52,7 @@ function PaletteCardBase({ palette, onOpen }: Props) {
             hydrated && saved ? 'text-accent opacity-100' : 'text-ink-700 opacity-0'
           }`}
         >
-          <Bookmark className="size-[15px]" strokeWidth={2} fill={hydrated && saved ? 'currentColor' : 'none'} />
+          <Bookmark aria-hidden="true" className="size-[15px]" strokeWidth={2} fill={hydrated && saved ? 'currentColor' : 'none'} />
         </button>
       </div>
 
@@ -63,16 +63,17 @@ function PaletteCardBase({ palette, onOpen }: Props) {
         >
           {palette.name}
         </a>
-        <span className="shrink-0 text-[10.5px] text-ink-300">{shortAge(palette.createdAt)}</span>
+        <span className="shrink-0 text-[10.5px] text-ink-500">{shortAge(palette.createdAt)}</span>
 
         <button
           type="button"
           onClick={() => void likes.toggle(palette)}
-          aria-label={liked ? `Unlike ${palette.name}` : `Like ${palette.name}`}
+          // The visible count is part of the name so voice-control users can say it (WCAG 2.5.3).
+          aria-label={`${likeCount} likes. ${liked ? 'Unlike' : 'Like'} ${palette.name}`}
           aria-pressed={hydrated ? liked : undefined}
           className="ml-auto flex shrink-0 items-center gap-1 text-[11px] text-ink-500 transition hover:text-accent"
         >
-          <Heart
+          <Heart aria-hidden="true"
             className={`size-[13px] transition ${liked ? 'text-accent' : ''}`}
             strokeWidth={2}
             fill={liked ? 'currentColor' : 'none'}

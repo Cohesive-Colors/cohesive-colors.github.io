@@ -75,7 +75,7 @@ export default function PaletteModal({ palette, onClose }: Props) {
               aria-label="Like this palette"
               className={`grid size-9 place-items-center rounded-full border border-line transition hover:border-ink-300 ${liked ? 'text-accent' : 'text-ink-700'}`}
             >
-              <Heart className="size-4" fill={liked ? 'currentColor' : 'none'} />
+              <Heart aria-hidden="true" className="size-4" fill={liked ? 'currentColor' : 'none'} />
             </button>
             <button
               type="button"
@@ -84,7 +84,7 @@ export default function PaletteModal({ palette, onClose }: Props) {
               aria-label="Save this palette"
               className={`grid size-9 place-items-center rounded-full border border-line transition hover:border-ink-300 ${saved ? 'text-accent' : 'text-ink-700'}`}
             >
-              <Bookmark className="size-4" fill={saved ? 'currentColor' : 'none'} />
+              <Bookmark aria-hidden="true" className="size-4" fill={saved ? 'currentColor' : 'none'} />
             </button>
             {likes.shared && !published && (
               <button
@@ -100,7 +100,7 @@ export default function PaletteModal({ palette, onClose }: Props) {
                 }}
                 className="hidden h-9 items-center gap-1.5 rounded-full border border-line px-3 text-[12px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900 sm:inline-flex"
               >
-                <UploadCloud className="size-3.5" />
+                <UploadCloud aria-hidden="true" className="size-3.5" />
                 Publish
               </button>
             )}
@@ -110,14 +110,14 @@ export default function PaletteModal({ palette, onClose }: Props) {
               aria-label="Open this palette on its own page"
               className="hidden h-9 items-center gap-1.5 rounded-full border border-line px-3 text-[12px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900 sm:inline-flex"
             >
-              <ExternalLink className="size-3.5" />
+              <ExternalLink aria-hidden="true" className="size-3.5" />
               Open page
             </a>
             <a
               href={`/generator?seed=${palette.seed}&size=${palette.colors.length}`}
               className="hidden h-9 items-center gap-1.5 rounded-full border border-line px-3 text-[12px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900 lg:inline-flex"
             >
-              <Sparkles className="size-3.5" />
+              <Sparkles aria-hidden="true" className="size-3.5" />
               Generator
             </a>
             <button
@@ -127,7 +127,7 @@ export default function PaletteModal({ palette, onClose }: Props) {
               aria-label="Close"
               className="grid size-9 place-items-center rounded-full border border-line text-ink-700 transition hover:border-ink-300 hover:text-ink-900"
             >
-              <X className="size-4" />
+              <X aria-hidden="true" className="size-4" />
             </button>
           </div>
         </header>

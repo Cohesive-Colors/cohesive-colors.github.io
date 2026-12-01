@@ -86,9 +86,9 @@ const window = Array.from({ length: total }, (_, i) => i + 1).filter(
 
   <nav aria-label="Breadcrumb" class="text-[12px] text-ink-500">
     <a href="/" class="hover:text-ink-900">Home</a>
-    <span class="mx-1.5 text-ink-300">/</span>
+    <span class="mx-1.5 text-ink-500">/</span>
     {page === 1 ? <span class="text-ink-900">Palettes</span> : <a href="/palettes" class="hover:text-ink-900">Palettes</a>}
-    {page > 1 && <><span class="mx-1.5 text-ink-300">/</span><span class="text-ink-900">Page {page}</span></>}
+    {page > 1 && <><span class="mx-1.5 text-ink-500">/</span><span class="text-ink-900">Page {page}</span></>}
   </nav>
 
   <h1 class="mt-3 text-[26px] font-semibold tracking-tight text-ink-900">
@@ -110,7 +110,7 @@ const window = Array.from({ length: total }, (_, i) => i + 1).filter(
       )}
       {window.map((n, i) => (
         <>
-          {i > 0 && window[i - 1] !== n - 1 && <span class="px-1 text-ink-300">...</span>}
+          {i > 0 && window[i - 1] !== n - 1 && <span class="px-1 text-ink-500">...</span>}
           <a
             href={href(n)}
             aria-current={n === page ? 'page' : undefined}

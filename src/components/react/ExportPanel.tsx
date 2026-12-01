@@ -56,7 +56,7 @@ export default function ExportPanel({ palette }: { palette: Palette }) {
             onClick={copy}
             className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2 py-1 text-[11px] font-medium text-white backdrop-blur transition hover:bg-white/20"
           >
-            <Copy className="size-3.5" />
+            <Copy aria-hidden="true" className="size-3.5" />
             Copy
           </button>
           <button
@@ -68,7 +68,7 @@ export default function ExportPanel({ palette }: { palette: Palette }) {
             aria-label={`Download ${filename}`}
             className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2 py-1 text-[11px] font-medium text-white backdrop-blur transition hover:bg-white/20"
           >
-            <Download className="size-3.5" />
+            <Download aria-hidden="true" className="size-3.5" />
           </button>
         </div>
       </div>
@@ -79,7 +79,7 @@ export default function ExportPanel({ palette }: { palette: Palette }) {
           onClick={savePng}
           className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 text-[12px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900"
         >
-          <FileImage className="size-3.5" />
+          <FileImage aria-hidden="true" className="size-3.5" />
           PNG card · 1200×630
         </button>
         <button
@@ -90,7 +90,7 @@ export default function ExportPanel({ palette }: { palette: Palette }) {
           }}
           className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 text-[12px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900"
         >
-          <FileCode2 className="size-3.5" />
+          <FileCode2 aria-hidden="true" className="size-3.5" />
           SVG card
         </button>
       </div>

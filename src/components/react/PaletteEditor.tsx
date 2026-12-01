@@ -118,7 +118,7 @@ export default function PaletteEditor({ palette, size = 'modal' }: Props) {
             compare ? 'border-ink-900 bg-ink-900 text-white' : 'border-line text-ink-700 hover:border-ink-300'
           }`}
         >
-          <Layers className="size-3.5" />
+          <Layers aria-hidden="true" className="size-3.5" />
           {compare ? 'Showing un-cohesive source' : 'Compare with source'}
         </button>
       </div>
@@ -151,7 +151,7 @@ export default function PaletteEditor({ palette, size = 'modal' }: Props) {
 
         <aside className="rounded-xl border border-line p-4">
           <p className="flex items-center gap-1.5 text-[12px] font-semibold text-ink-900">
-            <SlidersHorizontal className="size-3.5 text-ink-500" />
+            <SlidersHorizontal aria-hidden="true" className="size-3.5 text-ink-500" />
             Cohesion for this palette
           </p>
 
