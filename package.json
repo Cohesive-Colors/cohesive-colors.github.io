@@ -25,10 +25,10 @@
     "audit:seo": "node scripts/audit-seo.mjs"
   },
   "dependencies": {
-    "@astrojs/react": "^4.4.0",
-    "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.2.4",
+    "astro": "^7.4.14",
     "culori": "^4.0.1",
     "firebase": "^12.18.0",
     "lucide-react": "^0.475.0",
@@ -38,7 +38,7 @@
     "zustand": "^5.0.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
+    "@astrojs/check": "^0.9.12",
     "@types/culori": "^4.0.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

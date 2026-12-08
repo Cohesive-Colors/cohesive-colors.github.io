@@ -183,13 +183,13 @@ test('decodeColors rejects anything that is not a palette', () => {
 });
 
 test('curated palettes link to their prerendered page, others carry their colours', () => {
-  assert.equal(paletteHref(PALETTES[0]), `/palette/${PALETTES[0].slug}`);
+  assert.equal(paletteHref(PALETTES[0]), `/palette/${PALETTES[0].slug}/`);
   assert.match(PALETTES[0].slug, /^[a-z0-9-]+-palette-[a-z0-9]+-\d+$/);
 
   // No slug means no page was prerendered for it, so the colours travel instead.
   const generated = { ...PALETTES[0], id: 'zz9-4', name: 'Fresh', slug: undefined };
   const href = paletteHref(generated);
-  assert.ok(href.startsWith('/palette/view?'));
+  assert.ok(href.startsWith('/palette/view/?'));
   const parsed = parseViewParams(href.slice(href.indexOf('?')));
   assert.deepEqual(parsed.colors, generated.colors);
   assert.equal(parsed.name, 'Fresh');

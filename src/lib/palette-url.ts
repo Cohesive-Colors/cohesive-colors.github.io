@@ -12,7 +12,7 @@ import type { Palette } from '@/lib/color/types';
  * generated palette can be shared before it is published, and the recipient
  * needs no database at all.
  */
-export const VIEW_ROUTE = '/palette/view';
+export const VIEW_ROUTE = '/palette/view/';
 
 const HEX = /^[0-9a-f]{6}$/i;
 
@@ -44,7 +44,7 @@ export const hasOwnPage = (palette: Palette): boolean => Boolean(palette.slug);
 export function paletteHref(palette: Palette): string {
   // The slug travels with the palette, so a copy loaded from the database
   // resolves to the same URL as the bundled one.
-  if (palette.slug) return `/palette/${palette.slug}`;
+  if (palette.slug) return `/palette/${palette.slug}/`;
 
   const params = new URLSearchParams({ c: encodeColors(palette.colors) });
   if (palette.name && palette.name !== 'Custom palette') params.set('name', palette.name);

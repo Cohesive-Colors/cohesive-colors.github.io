@@ -119,7 +119,7 @@ export default function PaletteDetail({ palette: prerendered, siblings = [] }: P
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[12px] text-ink-500">
         <a href="/" className="transition hover:text-ink-900">Home</a>
         <span className="text-ink-500">/</span>
-        <a href="/palettes" className="transition hover:text-ink-900">Palettes</a>
+        <a href="/palettes/" className="transition hover:text-ink-900">Palettes</a>
         <span className="text-ink-500">/</span>
         <span className="text-ink-900">{palette.name}</span>
       </nav>
@@ -180,7 +180,7 @@ export default function PaletteDetail({ palette: prerendered, siblings = [] }: P
             </button>
           )}
           <a
-            href={`/generator?seed=${palette.seed}&size=${palette.colors.length}`}
+            href={`/generator/?seed=${palette.seed}&size=${palette.colors.length}`}
             className="inline-flex h-9 items-center gap-1.5 rounded-full bg-ink-900 px-3.5 text-[12px] font-medium text-white transition hover:opacity-90"
           >
             <Sparkles aria-hidden="true" className="size-4" />

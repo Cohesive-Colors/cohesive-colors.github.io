@@ -114,7 +114,7 @@ export default function PaletteModal({ palette, onClose }: Props) {
               Open page
             </a>
             <a
-              href={`/generator?seed=${palette.seed}&size=${palette.colors.length}`}
+              href={`/generator/?seed=${palette.seed}&size=${palette.colors.length}`}
               className="hidden h-9 items-center gap-1.5 rounded-full border border-line px-3 text-[12px] font-medium text-ink-700 transition hover:border-ink-300 hover:text-ink-900 lg:inline-flex"
             >
               <Sparkles aria-hidden="true" className="size-3.5" />

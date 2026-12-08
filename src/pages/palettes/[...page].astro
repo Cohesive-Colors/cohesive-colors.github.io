@@ -43,7 +43,7 @@ const description = clampMeta(
     : `Page ${page} of ${total}. More color palettes with hex codes, 3 to 10 swatches, harmonised in OKLCH with contrast ratios and CSS exports.`,
 );
 
-const href = (n: number) => (n === 1 ? '/palettes' : `/palettes/${n}`);
+const href = (n: number) => (n === 1 ? '/palettes/' : `/palettes/${n}/`);
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -51,7 +51,7 @@ const structuredData = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Palettes', item: new URL('/palettes', site).href },
+        { '@type': 'ListItem', position: 1, name: 'Palettes', item: new URL('/palettes/', site).href },
         ...(page > 1
           ? [{ '@type': 'ListItem', position: 2, name: `Page ${page}`, item: new URL(href(page), site).href }]
           : []),
@@ -70,7 +70,7 @@ const structuredData = {
           '@type': 'ListItem',
           position: i + 1,
           name: p.name,
-          url: new URL(`/palette/${p.slug}`, site).href,
+          url: new URL(`/palette/${p.slug}/`, site).href,
         })),
       },
     },
@@ -87,7 +87,7 @@ const window = Array.from({ length: total }, (_, i) => i + 1).filter(
   <nav aria-label="Breadcrumb" class="text-[12px] text-ink-500">
     <a href="/" class="hover:text-ink-900">Home</a>
     <span class="mx-1.5 text-ink-500">/</span>
-    {page === 1 ? <span class="text-ink-900">Palettes</span> : <a href="/palettes" class="hover:text-ink-900">Palettes</a>}
+    {page === 1 ? <span class="text-ink-900">Palettes</span> : <a href="/palettes/" class="hover:text-ink-900">Palettes</a>}
     {page > 1 && <><span class="mx-1.5 text-ink-500">/</span><span class="text-ink-900">Page {page}</span></>}
   </nav>
 

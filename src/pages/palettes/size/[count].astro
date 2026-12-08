@@ -38,7 +38,7 @@ const structuredData = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Palettes', item: new URL('/palettes', site).href },
+        { '@type': 'ListItem', position: 1, name: 'Palettes', item: new URL('/palettes/', site).href },
         { '@type': 'ListItem', position: 2, name: `${count} color palettes`, item: new URL(hubHref('size', count), site).href },
       ],
     },
@@ -55,7 +55,7 @@ const structuredData = {
           '@type': 'ListItem',
           position: i + 1,
           name: p.name,
-          url: new URL(`/palette/${slug(p.name)}-palette-${p.id}`, site).href,
+          url: new URL(`/palette/${slug(p.name)}-palette-${p.id}/`, site).href,
         })),
       },
     },
@@ -67,7 +67,7 @@ const structuredData = {
   <nav aria-label="Breadcrumb" class="text-[12px] text-ink-500">
     <a href="/" class="hover:text-ink-900">Home</a>
     <span class="mx-1.5 text-ink-500">/</span>
-    <a href="/palettes" class="hover:text-ink-900">Palettes</a>
+    <a href="/palettes/" class="hover:text-ink-900">Palettes</a>
     <span class="mx-1.5 text-ink-500">/</span>
     <span class="text-ink-900">{count} colors</span>
   </nav>

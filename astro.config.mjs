@@ -31,6 +31,9 @@ const site = process.env.PUBLIC_SITE_URL || 'https://cohesive-colors.com';
 
 export default defineConfig({
   site,
+  // GitHub Pages serves /foo as a 301 to /foo/, and canonicals end in a slash.
+  // Enforce the slash so every internal link hits the canonical URL directly.
+  trailingSlash: 'always',
   integrations: [
     react(),
     sitemap({

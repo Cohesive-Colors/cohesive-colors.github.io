@@ -9,7 +9,7 @@ export const PALETTE_SIZES = [3, 4, 5, 6, 7, 8, 9, 10];
 export type HubKind = 'hue' | 'mood' | 'size';
 
 export function hubHref(kind: HubKind, value: string | number): string {
-  return `/palettes/${kind}/${slug(String(value))}`;
+  return `/palettes/${kind}/${slug(String(value))}/`;
 }
 
 export const HUB_LINKS = [
