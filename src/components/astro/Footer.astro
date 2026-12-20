@@ -1,6 +1,12 @@
 ---
 import { HUB_LINKS } from '@/lib/seo';
 import LogoMarquee from './LogoMarquee.astro';
+import PlayButton from './PlayButton.astro';
+import { PLUGINS } from '@/lib/data/plugins';
+import { playStoreUrl } from '@/lib/app-links';
+
+// Live store listings other than the Android app, which gets its own button.
+const elsewhere = PLUGINS.filter((p) => p.status === 'available' && p.url && p.id !== 'android');
 
 const browse = [
 	{ href: '/palettes/', label: 'All color palettes' },
@@ -17,7 +23,7 @@ const sizes = HUB_LINKS.filter((l) => l.kind === 'size');
 ---
 
 <footer class='mt-20 border-t border-line bg-surface'>
-	<div class='mx-auto grid max-w-[1400px] gap-8 px-4 py-12 sm:px-6 md:grid-cols-4'>
+	<div class='mx-auto grid max-w-[1400px] grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:grid-cols-5'>
 		<div>
 			<h2 class='text-[12px] font-semibold text-ink-900'>Browse</h2>
 			<ul class='mt-3 space-y-2'>
@@ -75,6 +81,36 @@ const sizes = HUB_LINKS.filter((l) => l.kind === 'size');
 						</a>
 					</li>
 				))}
+			</ul>
+		</div>
+		<div class='col-span-2 md:col-span-1'>
+			<h2 class='text-[12px] font-semibold text-ink-900'>Get the app</h2>
+			<p class='mt-3 max-w-[15rem] text-[12.5px] leading-relaxed text-ink-500'>
+				Every palette and the generator on your phone, with saved palettes offline.
+			</p>
+			<PlayButton
+				href={playStoreUrl('footer')}
+				class='mt-4'
+			/>
+			<ul class='mt-5 space-y-2'>
+				{elsewhere.map((p) => (
+					<li>
+						<a
+							href={p.url}
+							target='_blank'
+							rel='noopener'
+							class='text-[12.5px] text-ink-500 transition hover:text-ink-900'>
+							{p.name}
+						</a>
+					</li>
+				))}
+				<li>
+					<a
+						href='/plugins/'
+						class='text-[12.5px] text-ink-500 transition hover:text-ink-900'>
+						All plugins and apps
+					</a>
+				</li>
 			</ul>
 		</div>
 	</div>

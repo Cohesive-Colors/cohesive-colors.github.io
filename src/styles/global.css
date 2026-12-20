@@ -64,6 +64,37 @@ body {
   input[type='text'] {
     cursor: text;
   }
+
+  /*
+   * One visible keyboard focus ring for every control that does not draw its
+   * own. :focus-visible keeps it away from mouse and touch clicks.
+   */
+  :where(a, button, select, summary, [tabindex], input[type='range'], input[type='checkbox']):focus-visible {
+    outline: 2px solid var(--color-ink-900);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* No 300 ms double-tap wait and no grey flash on tap. */
+  a,
+  button,
+  [role='button'],
+  label,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Anchored sections land below the sticky header instead of under it. */
+[id] {
+  scroll-margin-top: 5rem;
 }
 
 /* Feed grid: fixed row height => zero layout shift while palettes stream in. */

@@ -85,7 +85,7 @@ src/
 │   └── react/          the islands
 ├── layouts/
 └── pages/              /  ·  /generator  ·  /saved  ·  /about
-                        /palette/[id]  — 480 prerendered palette pages
+                        /palette/[id]  — 720 prerendered palette pages
                         /palette/view  — rebuilds a palette from the URL
 scripts/
 ├── generate-seed.mjs   curates the seed feed

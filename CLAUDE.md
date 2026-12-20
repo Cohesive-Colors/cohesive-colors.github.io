@@ -110,3 +110,16 @@ so unlike the browser extension it does not import `../../src` at build time:
 Lint with `npm run lint` (eslint-plugin-obsidianmd, the rules community review
 uses). Plugin id `cohesive-colors` is permanent. Publishing steps:
 `extensions/obsidian/PUBLISHING.md`.
+
+## Android app promotion
+
+Store links come from `src/lib/app-links.ts`; use `playStoreUrl('<placement>')`
+so Play Console can attribute installs per placement (utm_content).
+
+- `AppPromo.astro` `variant="full"`: dark banner on the home page (`#get-the-app`).
+- `AppPromo.astro` compact card: rendered by `Layout.astro` above the footer on
+  every page. Opt out with `<Layout appPromo={false}>` (home, plugins, privacy).
+- `AndroidAppBar.astro`: fixed bottom bar for Android phones only, appears after
+  scroll or 6 s, dismissal kept 30 days in localStorage (`cc-app-bar-dismissed`).
+- `public/app/google-play-qr.svg` is a generated QR code for the listing;
+  regenerate it if the package name ever changes.

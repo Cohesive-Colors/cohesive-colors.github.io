@@ -1,0 +1,118 @@
+---
+/**
+ * Small "open in the app" bar for visitors on Android phones only.
+ *
+ * Fixed to the bottom of the screen, so showing it moves nothing on the page
+ * (no layout shift). It appears after the visitor has scrolled a little or
+ * spent a few seconds, never on first paint, and a dismissal is remembered for
+ * 30 days in localStorage. Hidden inside the installed app's web views and
+ * when the site itself runs as an installed PWA.
+ */
+import { playStoreUrl } from '@/lib/app-links';
+
+const href = playStoreUrl('smart-bar');
+---
+
+<div
+  id="android-app-bar"
+  class="android-app-bar"
+  role="region"
+  aria-label="Get the Android app"
+  hidden
+>
+  <div class="mx-auto flex max-w-lg items-center gap-3 rounded-2xl border border-line bg-surface/95 p-2.5 pr-3 shadow-[0_16px_40px_-12px_rgb(0_0_0/0.35)] backdrop-blur">
+    <button
+      type="button"
+      data-app-bar-close
+      class="grid size-8 shrink-0 place-items-center rounded-full text-ink-500 transition hover:bg-canvas hover:text-ink-900"
+      aria-label="Dismiss"
+    >
+      <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18" stroke-linecap="round" />
+      </svg>
+    </button>
+    <img src="/icon-48.png" alt="" width="40" height="40" class="size-10 shrink-0 rounded-[10px]" />
+    <div class="min-w-0 flex-1 leading-tight">
+      <p class="truncate text-[13.5px] font-semibold text-ink-900">Cohesive Colors</p>
+      <p class="truncate text-[12px] text-ink-500">Free on Google Play</p>
+    </div>
+    <a
+      href={href}
+      data-app-link
+      class="inline-flex h-9 shrink-0 items-center rounded-full bg-ink-900 px-4 text-[13px] font-medium text-white transition hover:opacity-90"
+    >
+      Get the app
+    </a>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const KEY = 'cc-app-bar-dismissed';
+    const DAYS = 30;
+    const bar = document.getElementById('android-app-bar');
+    if (!bar) return;
+
+    const ua = navigator.userAgent;
+    const isAndroidPhone = /Android/i.test(ua) && /Mobile/i.test(ua);
+    // "; wv)" marks an Android WebView, e.g. this site opened from inside an app.
+    const inWebView = /; wv\)/.test(ua) || document.referrer.startsWith('android-app://');
+    const standalone = window.matchMedia('(display-mode: standalone)').matches;
+    if (!isAndroidPhone || inWebView || standalone) return;
+
+    try {
+      const at = Number(localStorage.getItem(KEY) || 0);
+      if (at && Date.now() - at < DAYS * 864e5) return;
+    } catch {
+      /* storage blocked: show it, dismissal just won't persist */
+    }
+
+    const show = () => {
+      if (!bar.hidden) return;
+      bar.hidden = false;
+      requestAnimationFrame(() => bar.classList.add('is-visible'));
+      window.removeEventListener('scroll', onScroll);
+    };
+    const onScroll = () => {
+      if (window.scrollY > 240) show();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.setTimeout(show, 6000);
+
+    bar.querySelector('[data-app-bar-close]').addEventListener('click', () => {
+      try {
+        localStorage.setItem(KEY, String(Date.now()));
+      } catch {
+        /* ignore */
+      }
+      bar.classList.remove('is-visible');
+      window.setTimeout(() => (bar.hidden = true), 250);
+    });
+  })();
+</script>
+
+<style>
+  .android-app-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 60;
+    padding: 0 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+    transform: translateY(120%);
+    opacity: 0;
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease;
+  }
+
+  .android-app-bar.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  @media (min-width: 768px) {
+    /* Android tablets get the in-page banners instead. */
+    .android-app-bar {
+      display: none;
+    }
+  }
+</style>

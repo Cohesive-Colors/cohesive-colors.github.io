@@ -141,7 +141,7 @@ export default function PaletteDetail({ palette: prerendered, siblings = [] }: P
             <a href={hubHref('size', palette.colors.length)} className="rounded-full bg-surface px-2 py-0.5 hover:text-ink-900">
               {palette.colors.length} color palettes
             </a>
-            <span className="rounded-full bg-surface px-2 py-0.5">{shortAge(palette.createdAt)} old</span>
+            <span className="rounded-full bg-surface px-2 py-0.5">{shortAge(palette.createdAt) === 'just now' ? 'new' : `${shortAge(palette.createdAt)} old`}</span>
           </p>
         </div>
 

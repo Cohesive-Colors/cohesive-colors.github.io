@@ -1,7 +1,10 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import PaletteFeed from '@/components/react/PaletteFeed';
+import AppPromo from '@/components/astro/AppPromo.astro';
 import { SEED_PALETTES } from '@/lib/data/palettes';
+import { PLUGINS } from '@/lib/data/plugins';
+import { PLAY_STORE_URL } from '@/lib/app-links';
 
 // Only the first screen is serialised into the page; the island pulls the rest
 // when the browser is idle.
@@ -10,23 +13,62 @@ const initial = [...SEED_PALETTES]
   .slice(0, 24);
 
 const site = Astro.site ?? Astro.url;
+const home = new URL('/', site).href;
+const storeLinks = PLUGINS.filter((p) => p.status === 'available' && p.url).map((p) => p.url!);
+
 const siteSchema = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Cohesive Colors',
-  alternateName: 'Cohesive Colors palette collection',
-  url: new URL('/', site).href,
-  description:
-    'A collection of colour palettes harmonised with perceptual OKLCH colour maths, with hex codes, contrast ratios and code exports.',
-  inLanguage: 'en',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      name: 'Cohesive Colors',
+      alternateName: 'Cohesive Colors palette collection',
+      url: home,
+      description:
+        'A collection of colour palettes harmonised with perceptual OKLCH colour maths, with hex codes, contrast ratios and code exports.',
+      inLanguage: 'en',
+      publisher: { '@id': `${home}#organization` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${home}#organization`,
+      name: 'Cohesive Colors',
+      url: home,
+      logo: new URL('/icon-512.png', site).href,
+      // Official listings elsewhere, so search engines can tie them to the site.
+      sameAs: storeLinks,
+    },
+    {
+      '@type': 'MobileApplication',
+      name: 'Cohesive Colors',
+      operatingSystem: 'Android',
+      applicationCategory: 'DesignApplication',
+      url: PLAY_STORE_URL,
+      installUrl: PLAY_STORE_URL,
+      description:
+        'Browse hundreds of cohesive colour palettes of 3 to 10 swatches, generate new ones with locks and a cohesion slider, and keep saved palettes offline.',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': `${home}#organization` },
+    },
+  ],
 };
 ---
 
 <Layout
   title="Color palettes with hex codes"
-  description="Browse 480 colour palettes with hex codes, 3 to 10 swatches each. Every palette is harmonised in OKLCH, with contrast ratios and CSS exports."
+  description={`Browse ${SEED_PALETTES.length} colour palettes with hex codes, 3 to 10 swatches each. Every palette is harmonised in OKLCH, with contrast ratios and CSS exports.`}
+  appPromo={false}
 >
   <section class="text-center">
+    <a
+      href="#get-the-app"
+      class="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-3 text-[12px] text-ink-700 transition hover:border-ink-300 hover:text-ink-900"
+    >
+      <span class="rounded-full bg-ink-900 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide text-white">New</span>
+      Cohesive Colors is now on Android
+      <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a>
     <h1 class="text-[30px] font-semibold tracking-tight text-ink-900 sm:text-[34px]">Color Palettes</h1>
     <p class="mx-auto mt-2 max-w-xl text-[13.5px] leading-relaxed text-ink-500">
       Every palette here is run through one shared key colour in OKLab, three to ten swatches that
@@ -36,6 +78,10 @@ const siteSchema = {
 
   <div class="mt-7">
     <PaletteFeed client:load initial={initial} />
+  </div>
+
+  <div id="get-the-app" class="mt-16 scroll-mt-24">
+    <AppPromo variant="full" placement="home" />
   </div>
 
   <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />

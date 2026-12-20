@@ -7,11 +7,18 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
 ];
 
 /**
+ * Fixed "now" for ages in the feed: the date of the latest curated batch
+ * (see scripts/generate-seed.mjs). Move it forward together with the next
+ * batch, or new palettes would be dated after it and read "just now".
+ */
+export const FEED_REFERENCE = Date.parse('2026-12-19T09:00:00.000Z');
+
+/**
  * "3 days", "6 hours" — the short, unit-only form ColorDrop uses under each
  * card. Rendered from a fixed reference so server and client agree and the
  * card never reflows after hydration.
  */
-export function shortAge(iso: string, now: number = Date.parse('2026-08-22T09:00:00.000Z')): string {
+export function shortAge(iso: string, now: number = FEED_REFERENCE): string {
   const delta = Math.max(0, now - Date.parse(iso));
   for (const [unit, ms] of UNITS) {
     if (delta >= ms) {

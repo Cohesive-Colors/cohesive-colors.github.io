@@ -1,0 +1,222 @@
+---
+/**
+ * Invitation to install the Android app.
+ *
+ * - `full`: dark section with a phone built from real palettes and, on wide
+ *   screens, a QR code for people reading on a computer. Used on the home page.
+ * - `compact`: one-line card for the bottom of every other page.
+ *
+ * Static HTML only: no island, no JavaScript, nothing shifts after load.
+ */
+import { SEED_PALETTES } from '@/lib/data/palettes';
+import { playStoreUrl } from '@/lib/app-links';
+import PlayButton from './PlayButton.astro';
+
+interface Props {
+  variant?: 'full' | 'compact';
+  /** Reported to Play as utm_content, so installs can be traced per placement. */
+  placement: string;
+  class?: string;
+}
+
+const { variant = 'compact', placement, class: className } = Astro.props;
+const href = playStoreUrl(placement);
+
+// The phone shows the differentiator: palettes of different sizes side by side.
+// Picked by likes at build time, so the screen is always real catalogue data.
+const bySize = (n: number) =>
+  [...SEED_PALETTES].filter((p) => p.colors.length === n).sort((a, b) => b.likes - a.likes)[0];
+const screen = [10, 4, 7, 3, 6].map(bySize).filter(Boolean);
+
+// The brand mark's colours, as on the social card.
+const BRAND = ['#da9342', '#c5492f', '#6d8068', '#8c5c7b', '#b45c1b', '#9b2c21', '#2e4a52', '#604b74'];
+
+const features = [
+  'Hundreds of curated palettes, 3 to 10 colours each',
+  'Generator with locks and the cohesion slider',
+  'Saved palettes stay on your phone, offline',
+  'Free, no account, no ads',
+];
+---
+
+{variant === 'full' ? (
+  <section
+    class:list={['app-promo relative isolate overflow-hidden rounded-[22px] bg-[#16181d] text-white', className]}
+    aria-labelledby="app-promo-title"
+  >
+    <div class="grid items-center gap-10 px-6 pb-0 pt-10 sm:px-10 md:grid-cols-[1.1fr_0.9fr] md:gap-6 md:pb-10 lg:px-14 lg:py-14">
+      <div class="max-w-xl">
+        <a
+          href="/plugins/#android"
+          class="inline-flex items-center gap-2 rounded-full bg-white/8 px-3 py-1 text-[12px] font-medium text-white/80 ring-1 ring-white/12 transition hover:bg-white/12 hover:text-white"
+        >
+          <span class="size-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+          New on Android
+        </a>
+        <h2 id="app-promo-title" class="mt-4 text-balance text-[28px] font-semibold leading-[1.1] tracking-tight sm:text-[36px]">
+          Cohesive palettes,<br class="hidden sm:block" /> now in your pocket
+        </h2>
+        <p class="mt-3 max-w-md text-pretty text-[14px] leading-relaxed text-white/65">
+          The same colour engine as this site, as a native app. Find a palette on the bus, tweak it in the
+          generator, and have the hex codes ready when you sit down to design.
+        </p>
+
+        <ul class="mt-6 grid gap-2.5 text-[13.5px] text-white/85 sm:grid-cols-2">
+          {features.map((f) => (
+            <li class="flex items-start gap-2">
+              <svg viewBox="0 0 24 24" class="mt-0.5 size-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              {f}
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8 flex flex-wrap items-center gap-5">
+          <PlayButton href={href} tone="light" />
+          <div class="hidden items-center gap-3 lg:flex">
+            <img
+              src="/app/google-play-qr.svg"
+              alt="QR code linking to Cohesive Colors on Google Play"
+              width="72"
+              height="72"
+              loading="lazy"
+              decoding="async"
+              class="size-[72px] rounded-lg bg-white p-1.5"
+            />
+            <p class="max-w-[9rem] text-[12px] leading-snug text-white/55">
+              On a computer? Scan with your phone's camera to install.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative mx-auto flex h-[340px] w-full max-w-[320px] justify-center overflow-hidden sm:h-[380px] md:h-[440px] md:overflow-visible" aria-hidden="true">
+        <div class="app-promo__glow"></div>
+        <div class="app-promo__phone">
+          <div class="flex items-center justify-between px-4 pt-2.5 text-[9px] font-semibold text-ink-900">
+            <span>9:41</span>
+            <span class="h-[14px] w-[52px] rounded-full bg-black"></span>
+            <span class="flex gap-0.5">
+              <span class="h-2 w-[3px] rounded-[1px] bg-ink-900"></span>
+              <span class="h-2 w-[3px] rounded-[1px] bg-ink-900"></span>
+              <span class="h-2 w-[3px] rounded-[1px] bg-ink-900/40"></span>
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5 px-3.5 pt-3">
+            <img src="/icon-48.png" alt="" width="18" height="18" class="size-[18px] rounded-[5px]" />
+            <span class="text-[11px] font-semibold text-ink-900">Cohesive <span class="text-ink-500">Colors</span></span>
+          </div>
+          <div class="flex gap-1 px-3.5 pt-2.5 text-[8.5px] font-medium">
+            <span class="rounded-full bg-ink-900 px-2 py-0.5 text-white">New</span>
+            <span class="rounded-full px-2 py-0.5 text-ink-500">Popular</span>
+            <span class="rounded-full px-2 py-0.5 text-ink-500">Random</span>
+          </div>
+          <div class="space-y-2.5 px-3 pt-3">
+            {screen.map((p) => (
+              <div class="overflow-hidden rounded-[9px] border border-line bg-white">
+                <div class="flex h-[46px]">
+                  {p!.colors.map((c) => <span class="flex-1" style={`background:${c}`}></span>)}
+                </div>
+                <div class="flex items-center justify-between px-2 py-1.5">
+                  <span class="truncate text-[8.5px] font-medium text-ink-900">{p!.name}</span>
+                  <span class="shrink-0 text-[7.5px] text-ink-500">{p!.colors.length} colors</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="app-promo__chip">
+          <svg viewBox="0 0 24 24" class="size-3.5 text-accent" fill="currentColor" aria-hidden="true">
+            <path d="M20.8 6.6a5 5 0 0 0-8.8-1.9 5 5 0 0 0-8.8 1.9c-.7 3 1.4 5.6 3.4 7.5L12 20l5.4-5.9c2-1.9 4.1-4.5 3.4-7.5Z" />
+          </svg>
+          Saved offline
+        </div>
+      </div>
+    </div>
+
+    <div class="flex h-2.5" aria-hidden="true">
+      {BRAND.map((c) => <span class="flex-1" style={`background:${c}`}></span>)}
+    </div>
+  </section>
+) : (
+  <aside
+    class:list={['flex flex-col gap-4 rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:flex-row sm:items-center sm:p-5', className]}
+    aria-label="Cohesive Colors for Android"
+  >
+    <img
+      src="/icon-128.png"
+      alt=""
+      width="56"
+      height="56"
+      loading="lazy"
+      decoding="async"
+      class="size-14 shrink-0 rounded-[14px] shadow-sm ring-1 ring-black/5"
+    />
+    <div class="min-w-0 flex-1">
+      <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] font-semibold text-ink-900">
+        Cohesive Colors for Android
+        <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 ring-1 ring-emerald-200">Free</span>
+      </p>
+      <p class="mt-1 text-[13px] leading-relaxed text-ink-500">
+        Hundreds of curated palettes, the generator and your saved palettes, offline on your phone.
+      </p>
+    </div>
+    <PlayButton href={href} tone="dark" class="self-start sm:self-auto" />
+  </aside>
+)}
+
+<style>
+  .app-promo__glow {
+    position: absolute;
+    inset: 12% 0 auto;
+    height: 70%;
+    background:
+      radial-gradient(closest-side, rgb(218 147 66 / 0.35), transparent),
+      radial-gradient(closest-side at 70% 60%, rgb(96 75 116 / 0.45), transparent);
+    filter: blur(28px);
+    z-index: -1;
+  }
+
+  .app-promo__phone {
+    position: relative;
+    width: 228px;
+    height: 470px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 34px;
+    border: 7px solid #0b0c0f;
+    background: var(--color-canvas);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.08),
+      0 40px 80px -24px rgb(0 0 0 / 0.7);
+    transform: translateY(18px);
+  }
+
+  .app-promo__chip {
+    position: absolute;
+    top: 58%;
+    left: max(0px, calc(50% - 170px));
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    background: #fff;
+    padding: 0.45rem 0.75rem;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--color-ink-900);
+    box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.55);
+  }
+
+  @media (min-width: 768px) {
+    .app-promo__phone {
+      transform: translateY(0) rotate(4deg);
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .app-promo:hover .app-promo__phone {
+      transform: rotate(1.5deg) translateY(-4px);
+    }
+  }
+</style>

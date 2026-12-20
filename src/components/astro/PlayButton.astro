@@ -1,0 +1,38 @@
+---
+/**
+ * Store-badge-shaped link to the Google Play listing.
+ * Generic glyph on purpose: store logos are their owners' trademarks.
+ */
+interface Props {
+  href: string;
+  /** light = white button for dark backgrounds, dark = black button for light ones. */
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { href, tone = 'dark', class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  data-app-link
+  class:list={[
+    'group inline-flex h-12 shrink-0 items-center gap-2.5 rounded-xl pl-3.5 pr-4 transition focus-visible:outline-2 focus-visible:outline-offset-2',
+    tone === 'light'
+      ? 'bg-white text-ink-900 hover:bg-white/90 focus-visible:outline-white'
+      : 'bg-ink-900 text-white hover:bg-ink-700 focus-visible:outline-ink-900',
+    className,
+  ]}
+>
+  <svg viewBox="0 0 24 24" class="size-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" />
+    <path d="M12 7v7m-3-3 3 3 3-3M10 18h4" />
+  </svg>
+  <span class="flex flex-col text-left leading-none">
+    <span class:list={['text-[10px] font-medium uppercase tracking-wide', tone === 'light' ? 'text-ink-500' : 'text-white/60']}>Get it on</span>
+    <span class="mt-0.5 text-[16px] font-semibold tracking-tight">Google Play</span>
+  </span>
+  <span class="sr-only">(opens the Google Play listing in a new tab)</span>
+</a>

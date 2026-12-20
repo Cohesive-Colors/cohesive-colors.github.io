@@ -3,6 +3,7 @@ import { SEED_PALETTES } from '@/lib/data/palettes';
 import { ALL_MOODS, HUE_FAMILY_NAMES } from '@/lib/color/naming';
 import { hubHref, PALETTE_SIZES } from '@/lib/seo';
 import { paletteSlug } from '@/lib/palette-url';
+import { PLUGINS } from '@/lib/data/plugins';
 
 /**
  * llms.txt: a plain-text map of the site for language models, in the format
@@ -33,6 +34,12 @@ Palettes carry hex codes, WCAG 2.1 contrast ratios for every pair, and exports t
 - [Generator](${abs('/generator/')}): pin colours and rebuild the rest around them
 - [How cohesion works](${abs('/about/')}): the colour maths in detail
 - [Plugins and apps](${abs('/plugins/')}): browser extensions (Chrome, Firefox, Edge), design-tool plugins (Figma, Penpot, Framer, Obsidian) and apps (Android, Windows), with their availability
+
+## Apps and extensions
+
+${PLUGINS.filter((p) => p.status === 'available' && p.url)
+  .map((p) => `- [Cohesive Colors ${p.name}](${p.url}) (${p.store}): ${p.summary}`)
+  .join('\n')}
 
 ## By hue
 
